@@ -1,0 +1,15 @@
+*.exe
+*.dll
+*.lnk
+*.log
+*.tmp
+*.zip
+settings.json
+*.user
+.env
+.env.*
+__pycache__/
+vendor/
+models/
+bin/
+obj/
