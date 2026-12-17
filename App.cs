@@ -291,7 +291,7 @@ internal sealed class ResultWindow : Form
 internal sealed class SettingsWindow : Form
 {
     private readonly TextBox endpoint = new TextBox { Dock = DockStyle.Fill };
-    private readonly TextBox model = new TextBox { Dock = DockStyle.Fill };
+    private readonly ComboBox model = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDown };
     private readonly TextBox secret = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true };
     private readonly TextBox python = new TextBox { Dock = DockStyle.Fill };
     private readonly CheckBox clear = new CheckBox { Text = "清除已保存的密钥", AutoSize = true };
@@ -311,8 +311,9 @@ internal sealed class SettingsWindow : Form
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(17), ColumnCount = 2, AutoScroll = true };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        endpoint.Text = settings.Endpoint;
-        model.Text = settings.Model;
+        endpoint.Text = string.IsNullOrWhiteSpace(settings.Endpoint) ? "https://api.deepseek.com/chat/completions" : settings.Endpoint;
+        model.Items.AddRange(new object[] { "deepseek-flash", "deepseek-v4-pro" });
+        model.Text = string.IsNullOrWhiteSpace(settings.Model) && string.IsNullOrWhiteSpace(settings.Endpoint) ? "deepseek-flash" : settings.Model;
         offline.Checked = settings.Offline;
         python.Text = settings.Python;
 
