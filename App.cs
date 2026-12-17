@@ -50,7 +50,7 @@ internal sealed class PanelWindow : Form
         Text = Caption;
         Font = new Font("Microsoft YaHei UI", 10);
         FormBorderStyle = FormBorderStyle.FixedSingle;
-        MinimizeBox = false;
+        MinimizeBox = true;
         MaximizeBox = false;
         TopMost = true;
         ClientSize = new Size(328, 48);
@@ -95,6 +95,14 @@ internal sealed class PanelWindow : Form
         }
         if (message.Msg == 6 && (message.WParam.ToInt64() & 0xffff) != 0)
             PreviousWindow = message.LParam; // WM_ACTIVATE
+        const int WmSysCommand = 0x0112;
+        const int ScMinimize = 0xF020;
+        if (message.Msg == WmSysCommand && (message.WParam.ToInt64() & 0xfff0) == ScMinimize)
+        {
+            Hide();
+            return;
+        }
+
         if (message.Msg == ShowPanelMessage) Show();
         base.WndProc(ref message);
     }
