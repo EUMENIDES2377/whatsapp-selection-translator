@@ -240,7 +240,7 @@ internal sealed class ResultWindow : Form
         Text = "WhatsApp 选区翻译";
         FormBorderStyle = FormBorderStyle.Sizable;
         MaximizeBox = false;
-        MinimizeBox = false;
+        MinimizeBox = true;
         Font = new Font("Microsoft YaHei UI", 10);
         MinimumSize = new Size(380, 220);
         ClientSize = new Size(520, 264);
